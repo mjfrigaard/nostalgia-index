@@ -563,6 +563,8 @@ reference:
 #   - '<script defer src="/analytics.js"></script>'
 #   - file: partials/head.html
 # include_in_header: []
+include_in_header:
+  - '<style>.cell-output-display > div:has(svg[id^="mermaid-"]) { width: 100%; }</style>'
 
 # Freeze (Execution Caching)
 # --------------------------
