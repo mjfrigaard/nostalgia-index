@@ -20,7 +20,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-playwright", "respx", "great-docs", "ruff"]
+dev = ["pytest", "pytest-playwright", "respx", "great-docs", "ruff", "callgrove @ git+https://github.com/mjfrigaard/callgrove"]
 
 [project.scripts]
 nostalgia = "nostalgia_index.cli:cli"
@@ -30,3 +30,6 @@ packages = ["src/nostalgia_index"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.hatch.metadata]
+allow-direct-references = true

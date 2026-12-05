@@ -1,0 +1,35 @@
+---
+title: Call tree
+---
+
+This page shows how the package's functions call each other, from `run_app()` down to the Wikipedia client. [`callgrove`](https://mjfrigaard.github.io/callgrove/) builds the tree from the source files without running the app. The cells below run on every docs build, so the trees always match the code.
+
+## Modules
+
+`modules_only=True` keeps only the functions decorated with `@module.ui` or `@module.server`, so this is the shape of the app at a glance:
+
+```{python}
+#| warning: false
+from pathlib import Path
+
+import nostalgia_index
+from callgrove import call_tree_dir
+
+pkg = Path(nostalgia_index.__file__).parent
+call_tree_dir(pkg, root="run_app", modules_only=True)
+```
+
+`run_app()` hands Shiny the string `"nostalgia_index.app.app:app"`, and `callgrove` follows that string to the app object and its `server()`.
+
+## The full tree
+
+Without `modules_only`, each reactive function inside a server gets its own node (`server.index_df`, `table_server.table`), and the tree follows them into `client.py` and the `NostalgiaIndex` class:
+
+```{python}
+#| warning: false
+call_tree_dir(pkg, root="run_app")
+```
+
+`server.index_df` does the heavy lifting: it fetches each topic's views and the project total, then passes both to `NostalgiaIndex.compute`. Every request to Wikipedia goes through `_get_json()` and the shared `_client()`.
+
+`run_app()` is defined twice, once in the package's `__init__.py` and once in `app/__init__.py`. `callgrove` warns about the repeated name and uses the second one, which is the one that starts Shiny. The `warning: false` option hides that warning on this page.
