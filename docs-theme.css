@@ -181,13 +181,14 @@ body.quarto-dark svg.mermaid-js .nodeLabel :is(p, code, span, div) {
   color: inherit !important;
 }
 
-/* Subgraph titles sit on the dark #3b383f fill, so paint them light */
-body svg.mermaid-js .cluster-label .nodeLabel,
-body svg.mermaid-js .cluster-label .nodeLabel :is(p, span, div, strong) {
+/* Dark subgraphs: add `class <id> darkgroup` (with a `classDef
+   darkgroup` line) to paint the subgraph title light */
+body svg.mermaid-js .cluster.darkgroup .cluster-label .nodeLabel,
+body svg.mermaid-js .cluster.darkgroup .cluster-label .nodeLabel :is(p, span, div, strong) {
   color: #f6f0c6 !important;
 }
 
-body svg.mermaid-js .cluster-label text {
+body svg.mermaid-js .cluster.darkgroup .cluster-label text {
   fill: #f6f0c6 !important;
 }
 
