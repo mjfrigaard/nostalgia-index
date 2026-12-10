@@ -5,6 +5,8 @@ from shiny.run import ShinyAppProc
 pytest.importorskip("playwright")
 from playwright.sync_api import Page, expect  # noqa: E402
 
+pytestmark = pytest.mark.e2e
+
 app = create_app_fixture("app_entry.py")
 
 

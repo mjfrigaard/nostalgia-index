@@ -1,31 +1,75 @@
 ---
-title: Call tree
+title: "Call tree"
+guide-section: "Development"
+jupyter: python3
 ---
 
-This page shows how the package's functions call each other, from `run_app()` down to the Wikipedia client. [`callgrove`](https://mjfrigaard.github.io/callgrove/) builds the tree from the source files without running the app. The cells below run on every docs build, so the trees always match the code.
-
-## Modules
-
-`modules_only=True` keeps only the functions decorated with `@module.ui` or `@module.server`, so this is the shape of the app at a glance:
-
 ```{python}
+#| label: setup
+#| include: false
+import ast
 from pathlib import Path
 
-import nostalgia_index
 from callgrove import call_tree_dir
 
-pkg = Path(nostalgia_index.__file__).parent
-call_tree_dir(pkg, root="nostalgia_index.run_app", modules_only=True)
+
+def find_root(start: Path) -> Path:
+    """Walk up from the page to the folder that holds pyproject.toml."""
+    for folder in [start, *start.parents]:
+        if (folder / "pyproject.toml").is_file():
+            return folder
+    raise FileNotFoundError("No pyproject.toml above " + str(start))
+
+
+ROOT = find_root(Path.cwd().resolve())
+SRC = next(p for p in sorted((ROOT / "src").iterdir()) if (p / "__init__.py").is_file())
+
+
+def exported(src: Path) -> list[str]:
+    """The functions in __all__, read from the source without importing it.
+
+    Classes and constants in __all__ are left out; they have no call tree.
+    """
+    functions = {
+        node.name
+        for path in src.rglob("*.py")
+        for node in ast.parse(path.read_text(encoding="utf-8")).body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    }
+    for node in ast.walk(ast.parse((src / "__init__.py").read_text(encoding="utf-8"))):
+        if isinstance(node, ast.Assign) and any(
+            isinstance(t, ast.Name) and t.id == "__all__" for t in node.targets
+        ):
+            names = [e.value for e in node.value.elts if isinstance(e, ast.Constant)]
+            return [n for n in names if n in functions]
+    return []
+
+
+# This app has no create_app(); the tree starts from the public run_app().
+ROOTS: list[str] = ["nostalgia_index.run_app"]
 ```
 
-`run_app()` is defined twice, once in the package's `__init__.py` and once in `app/__init__.py`, so the root names the public one by its module. It imports the second one and calls it, and that one hands Shiny the string `"nostalgia_index.app.app:app"`. `callgrove` follows that string to the app object, its static `app_ui`, and its `server()`.
+[`callgrove`](https://mjfrigaard.github.io/callgrove/) reads the source files in `src/` and draws which functions call which, without importing or running them. The trees below are built on every docs build, so they always match the code. The tree starts at `run_app()` and follows it down to the Wikipedia client. `run_app()` is defined twice, once in the package's `__init__.py` and once in `app/__init__.py`, so the root names the public one by its module. It imports the second one and calls it, and that one hands Shiny the string `"nostalgia_index.app.app:app"`. `callgrove` follows that string to the app object, its static `app_ui`, and its `server()`.
 
-## The full tree
-
-Without `modules_only`, each reactive function inside a server gets its own node (`server.index_df`, `table_server.table`), and the tree follows them into `client.py` and the `NostalgiaIndex` class:
+Each reactive function inside a server gets its own node (`server.index_df`, `table_server.table`), and the tree follows them into `client.py` and the `NostalgiaIndex` class. `server.index_df` does the heavy lifting: it fetches each topic's views and the project total, then passes both to `NostalgiaIndex.compute`. Every request to Wikipedia goes through `_get_json()` and the shared `_client()`.
 
 ```{python}
-call_tree_dir(pkg, root="nostalgia_index.run_app")
+#| label: trees
+#| echo: false
+#| output: asis
+for root in ROOTS:
+    try:
+        tree = call_tree_dir(SRC, root=root)
+    except (ValueError, LookupError) as err:
+        print(f"`{root}`: no tree ({err}).\n")
+        continue
+    print(f"### `{root}`\n\n```\n{tree}\n```\n")
 ```
 
-`server.index_df` does the heavy lifting: it fetches each topic's views and the project total, then passes both to `NostalgiaIndex.compute`. Every request to Wikipedia goes through `_get_json()` and the shared `_client()`.
+Draw a tree yourself:
+
+```python
+from callgrove import call_tree_dir
+
+call_tree_dir("src/nostalgia_index", root="nostalgia_index.run_app")
+```

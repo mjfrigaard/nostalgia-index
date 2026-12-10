@@ -732,8 +732,16 @@ include_in_header:
 #   default_description: null   # Falls back to the package description when null
 
 display_name: Nostalgia Index
-navbar_color: "#1e1c21"
-accent_color: "#f4640d"
+# Export Commodity palette (Irving Cox, Jr.); fonts and the rest are in
+# docs-theme.css
+accent_color:
+  light: "#9E220B"   # Trade Red
+  dark: "#E67D1B"    # Planet Orange
+navbar_color:
+  light: "#F8F8F7"   # Title White
+  dark: "#2A0907"    # Cargo Maroon, deepened
+site:
+  css: docs-theme.css
 cli:
   enabled: true
   module: nostalgia_index.cli
