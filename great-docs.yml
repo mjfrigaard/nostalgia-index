@@ -564,6 +564,7 @@ reference:
 #   - file: partials/head.html
 # include_in_header: []
 include_in_header:
+  - '<script>new MutationObserver(function () { document.querySelectorAll("svg.mermaid-js").forEach(function (s) { s.dataset.gdFixed = "true"; }); }).observe(document.documentElement, { childList: true, subtree: true });</script>'
   - '<style>.cell-output-display > div:has(svg[id^="mermaid-"]) { width: 100%; }</style>'
 
 # Freeze (Execution Caching)
