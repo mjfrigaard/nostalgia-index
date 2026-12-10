@@ -1,6 +1,6 @@
-# nostalgia_index
+# nostalgia-index
 
-Which childhood toys, games, and athletes are people still looking up? `nostalgia_index` answers that question with Wikipedia pageviews. Raw view counts are hard to compare, because overall Wikipedia traffic has drifted since 2015 and some articles are simply more popular than others. The package normalizes each article's views by total Wikipedia traffic, smooths them with a rolling median, and scales the result so the article's first 12 months of data equal 100.
+Which childhood toys, games, and athletes are people still looking up? `nostalgia-index` answers that question with Wikipedia pageviews. Raw view counts are hard to compare, because overall Wikipedia traffic has drifted since 2015 and some articles are simply more popular than others. The package normalizes each article's views by total Wikipedia traffic, smooths them with a rolling median, and scales the result so the article's first 12 months of data equal 100.
 
 ## Setup
 
@@ -10,7 +10,7 @@ The commands below create a virtual environment, activate it, and install the pa
 python3 -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install --upgrade pip
-pip install -e ".[dev]"        # from a clone; or: pip install nostalgia_index
+pip install -e ".[dev]"        # from a clone; or: pip install nostalgia-index
 ```
 
 When you're finished, run `deactivate` to leave the virtual environment.

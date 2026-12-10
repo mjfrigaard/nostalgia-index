@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "nostalgia_index"
+name = "nostalgia-index"
 version = "0.1.0"
 description = "Wikipedia pageviews as a cultural pulse: a normalized nostalgia index, Shiny app and CLI."
 readme = "README.md"

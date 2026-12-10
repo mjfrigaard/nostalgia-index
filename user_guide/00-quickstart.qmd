@@ -5,7 +5,7 @@ title: Quickstart
 This page gets you from installation to a computed index in a few commands. The command line is the fastest way to start. The commands below install the package, compute the index for `Tamagotchi` and `Furby` (written to `index.csv`), and launch the Shiny app.
 
 ```bash
-pip install nostalgia_index
+pip install nostalgia-index
 nostalgia fetch Tamagotchi Furby --out index.csv
 nostalgia run
 ```
@@ -24,7 +24,7 @@ idx = NostalgiaIndex().compute(views, totals)
 %%{init: {'theme': 'base', 'themeVariables': { 'fontFamily': 'monospace', "darkMode":true}}}%%
 flowchart LR
     API(["Wikimedia API"])
-    subgraph Pkg["<strong>nostalgia_index</strong>"]
+    subgraph Pkg["<strong>nostalgia-index</strong>"]
         C[["client<br>fetch_views<br>fetch_project_total"]]
         K[("disk cache")]
         I[["index<br>NostalgiaIndex"]]
