@@ -740,8 +740,10 @@ accent_color:
 navbar_color:
   light: "#FCF6E5"   # Ivory
   dark: "#140E0C"    # Soot, deepened
-site:
-  css: docs-theme.css
+quarto:
+  format:
+    html:
+      css: docs-theme.css
 cli:
   enabled: true
   module: nostalgia_index.cli
